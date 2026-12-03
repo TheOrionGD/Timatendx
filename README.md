@@ -1,4 +1,4 @@
-# AttendFlow Workforce - Attendance Management System
+# Timatendx Workforce - Attendance Management System
 
 ```
     _   _   _                  _ ___ _                 __      __         _    __                 
@@ -14,13 +14,13 @@
 [![License](https://img.shields.io/badge/License-MIT-gold.svg?style=for-the-badge)](LICENSE)
 [![AngularJS](https://img.shields.io/badge/AngularJS-1.8.2-red.svg?style=for-the-badge&logo=angularjs)](https://angularjs.org/)
 
-**AttendFlow Workforce** is a high-throughput, three-tier workforce and student attendance tracking platform. Designed with a micro-lightweight frontend architecture and a robust, transaction-safe Java backend, AttendFlow offers an elegant Grey-Silver-Gold themed Single Page Application (SPA) dashboard. It provides institution administrators, department heads, and faculty members with atomic batch submissions, strict date-based duplicate prevention, real-time UI counters, and SQL-level transaction isolation.
+**Timatendx Workforce** is a high-throughput, three-tier workforce and student attendance tracking platform. Designed with a micro-lightweight frontend architecture and a robust, transaction-safe Java backend, Timatendx offers an elegant Grey-Silver-Gold themed Single Page Application (SPA) dashboard. It provides institution administrators, department heads, and faculty members with atomic batch submissions, strict date-based duplicate prevention, real-time UI counters, and SQL-level transaction isolation.
 
 ---
 
 ## Developer Story
 
-AttendFlow Workforce was created by Grish Narayanan and Godfrey to address the challenges of slow, complex, and unreliable attendance management solutions in educational and workforce settings. Frustrated by legacy systems that frequently suffered from state loss, connection leaks, and date timezone shifts, the team collaborated to build a high-performance Single Page Application (SPA). Grish engineered a transaction-safe Java servlet backend using prepared SQL statements and strict database constraints to ensure data integrity, while Godfrey designed the premium silver-and-gold visual interface using native CSS grids and dynamic AngularJS data binding.
+Timatendx Workforce was created by Grish Narayanan and Godfrey to address the challenges of slow, complex, and unreliable attendance management solutions in educational and workforce settings. Frustrated by legacy systems that frequently suffered from state loss, connection leaks, and date timezone shifts, the team collaborated to build a high-performance Single Page Application (SPA). Grish engineered a transaction-safe Java servlet backend using prepared SQL statements and strict database constraints to ensure data integrity, while Godfrey designed the premium silver-and-gold visual interface using native CSS grids and dynamic AngularJS data binding.
 
 Throughout the development journey, the team faced and resolved key technical hurdles, such as date off-by-one errors caused by client-server timezone offsets, which were resolved by handling dates as string YYYY-MM-DD representations. To prevent duplicate attendance submissions and connection leaks, the database schema was designed with a UNIQUE constraint on the student ID and session date, combined with auto-commit overrides that execute deletions and batch insertions within a single ACID-compliant transaction. The resulting application balances strict transaction safety with a dark-themed, glare-reducing user experience, providing a lightweight, robust framework for modern attendance logging.
 
@@ -64,7 +64,7 @@ Throughout the development journey, the team faced and resolved key technical hu
 
 ## 1. Executive Summary & System Overview
 
-In modern educational and organizational environments, accurate record-keeping is a fundamental operational requirement. The **AttendFlow Workforce** Attendance Management System (AMS) is engineered to replace legacy paper-based attendance rosters or slow, bulky platforms with a lightweight, high-performance web application. 
+In modern educational and organizational environments, accurate record-keeping is a fundamental operational requirement. The **Timatendx Workforce** Attendance Management System (AMS) is engineered to replace legacy paper-based attendance rosters or slow, bulky platforms with a lightweight, high-performance web application. 
 
 ### Core Product Objectives
 * **High Operational Efficiency**: Real-time batch attendance submissions that let instructors mark up to 50+ students in under 10 seconds.
@@ -78,7 +78,7 @@ This repository serves as a production-ready template suitable for academic inst
 
 ## 2. Key Features & Capability Matrix
 
-AttendFlow is divided into distinct functional scopes to maximize ease of use for end users and provide developers with clean interfaces.
+Timatendx is divided into distinct functional scopes to maximize ease of use for end users and provide developers with clean interfaces.
 
 | Functional Area | Feature Detail | Business Value |
 |:---|:---|:---|
@@ -93,7 +93,7 @@ AttendFlow is divided into distinct functional scopes to maximize ease of use fo
 
 ## 3. System Architecture
 
-AttendFlow utilizes a decoupled, three-tier architecture that segregates presentation, application, and database processing.
+Timatendx utilizes a decoupled, three-tier architecture that segregates presentation, application, and database processing.
 
 ### Three-Tier Architecture Model
 
@@ -225,7 +225,7 @@ The technical stack is chosen for maximum responsiveness, simplicity in containe
 
 ### Project Dependencies (`pom.xml` snapshot)
 
-Below are the Maven dependency definitions specified in [pom.xml](file:///e:/GitHub-Repos/AttendFlow-Workforce/pom.xml):
+Below are the Maven dependency definitions specified in [pom.xml](file:///e:/GitHub-Repos/Timatendx/pom.xml):
 
 ```xml
 <dependencies>
@@ -285,8 +285,8 @@ Follow these steps to set up a local development environment.
 ### Step 1: Clone Project Structure
 Retrieve the codebase and navigate to the project directory:
 ```bash
-git clone https://github.com/TheOrionGD/AttendFlow-Workforce.git
-cd AttendFlow-Workforce
+git clone https://github.com/TheOrionGD/Timatendx.git
+cd Timatendx
 ```
 
 ### Step 2: Database Setup & Population
@@ -410,7 +410,7 @@ ORDER BY attendance_rate ASC;
 
 ## 8. API Documentation
 
-AttendFlow exposes API endpoints for student listings, batch attendance logs, and filtered historical retrieval.
+Timatendx exposes API endpoints for student listings, batch attendance logs, and filtered historical retrieval.
 
 ### Base Endpoint URI
 ```
@@ -555,7 +555,7 @@ Retrieves historical attendance records, sorted by date (descending) and student
 ## 9. Application Configuration
 
 ### Database Connection Configurations
-Configure the JDBC database variables inside [DBUtil.java](file:///e:/GitHub-Repos/AttendFlow-Workforce/src/main/java/com/ams/util/DBUtil.java):
+Configure the JDBC database variables inside [DBUtil.java](file:///e:/GitHub-Repos/Timatendx/src/main/java/com/ams/util/DBUtil.java):
 ```java
 // Class Constants for Database credentials
 private static final String URL = "jdbc:mysql://localhost:3306/attendance_db?useSSL=false&serverTimezone=UTC";
@@ -574,7 +574,7 @@ private static final String PASSWORD = System.getenv("DB_PASS") != null ?
 ```
 
 ### Servlet Container Mappings
-Routes and servlets are mapped inside the deployment descriptor file [web.xml](file:///e:/GitHub-Repos/AttendFlow-Workforce/src/main/webapp/WEB-INF/web.xml):
+Routes and servlets are mapped inside the deployment descriptor file [web.xml](file:///e:/GitHub-Repos/Timatendx/src/main/webapp/WEB-INF/web.xml):
 ```xml
 <web-app xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
@@ -614,7 +614,7 @@ Routes and servlets are mapped inside the deployment descriptor file [web.xml](f
 
 ## 10. Usage Guide & UI Breakdown
 
-The **AttendFlow** dashboard is structured to guide the user naturally through recording and reviewing attendance.
+The **Timatendx** dashboard is structured to guide the user naturally through recording and reviewing attendance.
 
 ### Visual Architecture & Theme Design
 The design conforms to the **60:30:10 rule**, which states that 60% of a design's color profile should be dominant, 30% secondary, and 10% accent.
@@ -646,7 +646,7 @@ The design conforms to the **60:30:10 rule**, which states that 60% of a design'
 ## 11. Project Directory Structure
 
 ```
-AttendFlow-Workforce/
+Timatendx/
 ├── pom.xml                                 # Maven configuration definitions & dependency control
 ├── README.md                               # This product documentation guide
 ├── OLD REPO.md                             # Previous repository summary notes
@@ -794,7 +794,7 @@ public class StudentDAOTest {
 ## 15. Deployment & DevOps Pipelines
 
 ### Local Shell Build Script (`run_system.ps1` helper)
-To facilitate developers starting up Tomcat local systems quickly, the repository includes a custom helper script [run_system.ps1](file:///e:/GitHub-Repos/AttendFlow-Workforce/run_system.ps1):
+To facilitate developers starting up Tomcat local systems quickly, the repository includes a custom helper script [run_system.ps1](file:///e:/GitHub-Repos/Timatendx/run_system.ps1):
 ```powershell
 # Clean build project files
 mvn clean package
@@ -819,8 +819,8 @@ if (Test-Path $tomcatWebapps) {
 2. **Externalize Properties**: Avoid storing raw DB passwords inside source files. Load values from environment variables (`DB_URL`, `DB_USER`, `DB_PASS`).
 3. **Database user security**: Never connect to the database using the root user. Generate a restricted privileges role:
    ```sql
-   CREATE USER 'attendflow_srv'@'localhost' IDENTIFIED BY 'StrongPass2026!';
-   GRANT SELECT, INSERT, UPDATE, DELETE ON attendance_db.* TO 'attendflow_srv'@'localhost';
+   CREATE USER 'timatendx_srv'@'localhost' IDENTIFIED BY 'StrongPass2026!';
+   GRANT SELECT, INSERT, UPDATE, DELETE ON attendance_db.* TO 'timatendx_srv'@'localhost';
    FLUSH PRIVILEGES;
    ```
 4. **Tomcat JVM Tuning**: In the Tomcat script configs, adjust heap sizes:
@@ -840,16 +840,16 @@ upstream tomcat_cluster {
 
 server {
     listen 80;
-    server_name attendflow.yourdomain.com;
+    server_name timatendx.yourdomain.com;
     return 301 https://$host$request_uri; # Redirect HTTP queries
 }
 
 server {
     listen 443 ssl http2;
-    server_name attendflow.yourdomain.com;
+    server_name timatendx.yourdomain.com;
 
-    ssl_certificate /etc/letsencrypt/live/attendflow/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/attendflow/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/timatendx/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/timatendx/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers HIGH:!aNULL:!MD5;
 
@@ -1119,7 +1119,7 @@ This project is licensed under the MIT License.
 ```
 MIT License
 
-Copyright (c) 2026 AttendFlow Project Team
+Copyright (c) 2026 Timatendx Project Team
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1166,7 +1166,7 @@ SOFTWARE.
 **Support & Contact Channel**: For technical queries, open a ticket on the GitHub Issue tracker.
 ```
 Contact Email: godfrey@university.edu
-Project Repository: https://github.com/TheOrionGD/AttendFlow-Workforce/
+Project Repository: https://github.com/TheOrionGD/Timatendx/
 ```
 
 ---
